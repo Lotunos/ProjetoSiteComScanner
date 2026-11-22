@@ -1,11 +1,10 @@
-
 services:
   postgres-db:
     image: postgres:16-alpine
     container_name: banco
     restart: always
     environment:
-      POSTGRES_DB: db
+      POSTGRES_DB: evento
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: 1234
       PGDATA: /var/lib/postgresql/data/pgdata
@@ -16,28 +15,33 @@ services:
     networks:
       - net_banco
     healthcheck:
-      test: ["CMD-SHELL","pg_isready -U postgres -d db"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d evento"]
       interval: 10s
       timeout: 5s
       retries: 5
+
+  spring-app:
+    build: .
+    container_name: spring-app
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - JAVA_TOOL_OPTIONS=-Xmx256m -Xms192m
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-db:5432/evento
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=1234
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    networks:
+      - net_banco
+
 volumes:
   postgres_data:
     driver: local
+
 networks:
   net_banco:
     driver: bridge
-  # Descomente abaixo se for rodar a aplicação Spring Boot no Docker junto com o banco
-  # app:
-  #   build: .
-  #   container_name: spring_app
-  #   ports:
-  #     - "8080:8080"
-  #   environment:
-  #     - DB_HOST=postgres-db
-  #     - DB_PORT=5432
-  #     - DB_NAME=app_db
-  #     - DB_USER=postgres
-  #     - DB_PASS=postgres
-  #   depends_on:
-  #     - postgres-db
-
