@@ -37,62 +37,23 @@
       <div class="login-form-wrap cadastro-form-wrap">
         <p class="login-kicker">Cadastro de usuário</p>
         <h2 id="cadastro-title">Faça seu cadastro</h2>
-        <p class="login-intro">Preencha seus dados para criar sua conta na Centerário.</p>
+        <p class="login-intro">Informe seu e-mail e sua senha para criar sua conta na Centerário.</p>
 
-        <form class="login-form" id="formulario" novalidate>
+        <form class="login-form" id="formulario">
           <div class="form-field">
-            <label for="nome">Nome completo *</label>
-            <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Digite seu nome completo" required>
-          </div>
-
-          <div class="form-row">
-            <div class="form-field">
-              <label for="cpf">CPF *</label>
-              <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="username" placeholder="000.000.000-00" maxlength="14" required>
-            </div>
-
-            <div class="form-field">
-              <label for="telefone">Telefone</label>
-              <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="15">
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label for="email">E-mail *</label>
+            <label for="email">Login (e-mail)</label>
             <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
           </div>
 
-          <div class="form-row">
-            <div class="form-field">
-              <label for="senha">Senha *</label>
-              <input id="senha" name="senha" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required>
-            </div>
-
-            <div class="form-field">
-              <label for="ConfSenha">Confirmar senha *</label>
-              <input id="ConfSenha" name="ConfSenha" type="password" autocomplete="new-password" placeholder="Repita sua senha" required>
-            </div>
+          <div class="form-field">
+            <label for="senha">Senha</label>
+            <input id="senha" name="senha" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" minlength="8" required>
           </div>
 
-          <div class="form-options">
-            <label class="checkbox-label" for="mostrarSenha">
-              <input type="checkbox" id="mostrarSenha">
-              <span>Exibir senhas</span>
-            </label>
+          <div class="form-field">
+            <label for="confirmar-senha">Confirmar senha</label>
+            <input id="confirmar-senha" name="confirmarSenha" type="password" autocomplete="new-password" placeholder="Digite a senha novamente" required>
           </div>
-
-          <div class="password-requirements" id="requisitos-senha">
-            <p class="req-title">Requisitos da senha:</p>
-            <ul>
-              <li id="req-length">Mínimo de 8 caracteres</li>
-              <li id="req-upper">Pelo menos uma letra maiúscula</li>
-              <li id="req-lower">Pelo menos uma letra minúscula</li>
-              <li id="req-number">Pelo menos um número</li>
-              <li id="req-symbol">Pelo menos um símbolo especial (@, #, !, %, etc.)</li>
-            </ul>
-          </div>
-
-          <p class="form-message" id="mensagem-status" role="alert" style="display: none;"></p>
 
           <button class="button button--primary login-submit" type="submit">Cadastrar usuário <span aria-hidden="true">→</span></button>
         </form>
@@ -101,5 +62,20 @@
       </div>
     </section>
   </main>
+  <script>
+    document.getElementById('formulario').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = document.getElementById('email').value;
+      const senha = document.getElementById('senha').value;
+      const confirmarSenha = document.getElementById('confirmar-senha').value;
+
+      if (senha !== confirmarSenha) {
+        alert('As senhas não coincidem. Por favor, tente novamente.');
+        return;
+      }
+
+      await cadastrar(email, senha);
+    });
+  </script>
 </body>
 </html>

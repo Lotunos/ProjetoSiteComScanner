@@ -4,6 +4,7 @@ import Gerenciador.DTO.UsuarioLoginInputDTO;
 import Gerenciador.DTO.UsuarioLoginOutputDTO;
 import Gerenciador.DTO.UsuarioRegistroDTO;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,10 +24,10 @@ public class AuthenticatorController {
     public ResponseEntity<UsuarioLoginOutputDTO> login(@RequestBody @Valid UsuarioLoginInputDTO dto) {
         return ResponseEntity.ok(new UsuarioLoginOutputDTO(service.login(dto)));
     }
-    @PostMapping("/registro")
+    @PostMapping("/cadastro")
     public ResponseEntity<Void> registro(@RequestBody @Valid UsuarioRegistroDTO dto){
         service.registro(dto);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
 }

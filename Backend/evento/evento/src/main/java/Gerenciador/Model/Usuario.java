@@ -24,21 +24,20 @@ public class Usuario implements UserDetails {
     @GeneratedValue(strategy = GenerationType.UUID)
     @EqualsAndHashCode.Include
     private UUID idUsuario;
-    @Column(unique = true, length = 24)
+    @Column(unique = true, length = 100)
     private String login;
     @Column(unique = true, length = 60)
     private String senha;
-    @Column(unique = true, length = 100)
-    private String email;
     @Enumerated(EnumType.STRING)
+    @Column(length = 20)
     private Status status = Status.Desativado;
     @Enumerated(EnumType.STRING)
+    @Column(length = 20)
     private Roles roles = Roles.Desativado;
 
-    public Usuario(String login, String senha, String email){
+    public Usuario(String login, String senha){
         this.login = login;
         this.senha = senha;
-        this.email = email;
     }
 
     @Override

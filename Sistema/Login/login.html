@@ -8,6 +8,7 @@
   <title>Entrar — Centerário</title>
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="login.css">
+  <script src="login.js" defer></script>
 </head>
 <body class="login-page">
   <main class="login-layout">
@@ -38,10 +39,10 @@
         <h2 id="login-title">Acesse sua conta</h2>
         <p class="login-intro">Informe seus dados para continuar.</p>
 
-        <form class="login-form">
+        <form class="login-form" id="formLogin">
           <div class="form-field">
-            <label for="cpf">CPF</label>
-            <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="username" placeholder="000.000.000-00" aria-describedby="login-note">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" aria-describedby="login-note" required>
           </div>
 
           <div class="form-field">
@@ -49,10 +50,10 @@
               <label for="password">Senha</label>
               <a href="../RecuperarSenha/recuperar-senha.html">Esqueceu a senha?</a>
             </div>
-            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" minlength="8" required>
           </div>
 
-          <button class="button button--primary login-submit" type="button" aria-describedby="login-note">Entrar <span aria-hidden="true">→</span></button>
+          <button class="button button--primary login-submit" type="submit" aria-describedby="login-note">Entrar <span aria-hidden="true">→</span></button>
           <p class="login-note" id="login-note">O acesso à conta será habilitado quando a autenticação for conectada.</p>
         </form>
 
@@ -60,5 +61,14 @@
       </div>
     </section>
   </main>
+  <script>
+    document.getElementById('formLogin').addEventListener('submit', async (event)=>
+  {
+    event.preventDefault();
+    const email = document.getElementById('email').value;
+    const senha = document.getElementById('password').value;
+    await login(email, senha);
+  });
+  </script>
 </body>
 </html>

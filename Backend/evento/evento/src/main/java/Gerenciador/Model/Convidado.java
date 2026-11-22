@@ -23,5 +23,5 @@ public class Convidado {
     private int quantidade;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_evento", nullable = false)
-    private int evento;
+    private Evento evento;
 }

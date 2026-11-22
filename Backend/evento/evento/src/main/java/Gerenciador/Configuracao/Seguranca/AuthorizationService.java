@@ -16,6 +16,8 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class AuthorizationService implements UserDetailsService {
     private final UsuarioRepository repository;
@@ -28,7 +30,11 @@ public class AuthorizationService implements UserDetailsService {
     }
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return repository.findByLogin(username);
+        UserDetails usuario =  repository.findByLogin(username);
+        if(usuario == null){
+            throw new UsernameNotFoundException(username);
+        }
+        return usuario;
     }
 
     public String login(UsuarioLoginInputDTO dto){
@@ -41,10 +47,10 @@ public class AuthorizationService implements UserDetailsService {
     @Transactional
     public void registro(UsuarioRegistroDTO dto) {
         if (repository.findByLogin(dto.login()) != null) {
-            throw new ExceptionBadRequest("Já existe um usuário com este login");
+            throw new ExceptionBadRequest("Email já cadastrado");
         }
         String senha = new BCryptPasswordEncoder().encode(dto.senha());
-        Usuario usuario = new Usuario(dto.login(),senha,dto.email());
+        Usuario usuario = new Usuario(dto.login(),senha);
         repository.save(usuario);
     }
 }
