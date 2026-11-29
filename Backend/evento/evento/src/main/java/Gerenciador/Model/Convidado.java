@@ -17,10 +17,14 @@ public class Convidado {
     @GeneratedValue(strategy = GenerationType.UUID)
     @EqualsAndHashCode.Include
     private UUID idConvidado;
+    @Column(length = 100)
+    private String nome;
     @Column(length = 11)
-    private int telefone;
-    private int mesa;
-    private int quantidade;
+    private Long telefone;
+    @Column(length = 3)
+    private Short mesa;
+    @Column(length = 2)
+    private Short quantidade;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_evento", nullable = false)
     private Evento evento;

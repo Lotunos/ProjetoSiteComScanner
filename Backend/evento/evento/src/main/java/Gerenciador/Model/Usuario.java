@@ -3,7 +3,9 @@ package Gerenciador.Model;
 import Gerenciador.Enuns.Roles;
 import Gerenciador.Enuns.Status;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import lombok.*;
+import org.hibernate.annotations.Check;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -24,6 +26,7 @@ public class Usuario implements UserDetails {
     @GeneratedValue(strategy = GenerationType.UUID)
     @EqualsAndHashCode.Include
     private UUID idUsuario;
+    @Email
     @Column(unique = true, length = 100)
     private String login;
     @Column(unique = true, length = 60)

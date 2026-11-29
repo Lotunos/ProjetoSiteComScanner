@@ -1,22 +1,25 @@
 package Gerenciador.Auxiliar;
 
-import Gerenciador.DTO.ConvidadoDTO;
+import Gerenciador.DTO.ConvidadoInputDTO;
+import Gerenciador.DTO.ConvidadoOutputDTO;
 import Gerenciador.DTO.EventoInputDTO;
 import Gerenciador.DTO.EventoOutputDTO;
 import Gerenciador.Model.Convidado;
 import Gerenciador.Model.Evento;
 
 public class Mapeamento {
-    public static Convidado convidadoModel(ConvidadoDTO dto) {
+    public static Convidado convidadoModel(ConvidadoInputDTO dto, Evento evento) {
         Convidado convidado = new Convidado();
+        convidado.setNome(dto.nome());
         convidado.setTelefone(dto.telefone());
         convidado.setMesa(dto.mesa());
         convidado.setQuantidade(dto.quantidade());
-        convidado.setEvento(dto.idEvento());
+        convidado.setEvento(evento);
         return convidado;
     }
-    public static ConvidadoDTO convidadoDTO(Convidado model) {
-        return new ConvidadoDTO(model.getTelefone(),model.getQuantidade(),model.getMesa(),model.getEvento());
+    public static ConvidadoOutputDTO convidadoDTO(Convidado model) {
+        return new ConvidadoOutputDTO(model.getNome(),model.getTelefone(),
+                                model.getQuantidade(),model.getMesa(),model.getEvento().getNome());
 
     }
     public static Evento eventoModel(EventoInputDTO dto) {

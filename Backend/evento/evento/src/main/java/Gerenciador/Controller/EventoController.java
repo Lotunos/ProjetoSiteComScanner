@@ -9,7 +9,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/eventos")
@@ -22,12 +21,12 @@ public class EventoController {
     public ResponseEntity<Evento> criar(@RequestBody @Valid EventoInputDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(dto));
     }
-    @PutMapping("/atualizar")
-    public ResponseEntity<Evento> atualizar(@RequestBody @Valid EventoInputDTO dto) {
-        return ResponseEntity.ok(service.atualizar(dto));
+    @PutMapping("/atualizar/{id}")
+    public ResponseEntity<Evento> atualizar(@PathVariable Integer id,@RequestBody @Valid EventoInputDTO dto) {
+        return ResponseEntity.ok(service.atualizar(id,dto));
     }
     @DeleteMapping("/deletar/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable UUID id) {
+    public ResponseEntity<Void> deletar(@PathVariable Integer id) {
         service.deletar(id);
         return ResponseEntity.noContent().build();
     }
@@ -36,7 +35,7 @@ public class EventoController {
         return ResponseEntity.ok(service.listarEventos());
     }
     @GetMapping("/pegar/{id}")
-    public ResponseEntity<Evento> buscar(@PathVariable UUID id) {
+    public ResponseEntity<Evento> buscar(@PathVariable Integer id) {
         return ResponseEntity.ok(service.buscarEvento(id));
     }
 }

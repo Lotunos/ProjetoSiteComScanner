@@ -16,6 +16,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Locale;
 import java.util.Optional;
 
 @Service
@@ -38,7 +39,7 @@ public class AuthorizationService implements UserDetailsService {
     }
 
     public String login(UsuarioLoginInputDTO dto){
-        UsernamePasswordAuthenticationToken userpass = new UsernamePasswordAuthenticationToken(dto.login(), dto.senha());
+        UsernamePasswordAuthenticationToken userpass = new UsernamePasswordAuthenticationToken(dto.login().toLowerCase(Locale.ROOT), dto.senha());
         Authentication auth = this.manager.authenticate(userpass);
         Usuario user = (Usuario) auth.getPrincipal();
         return tokenService.gerarToken(user);
@@ -50,7 +51,7 @@ public class AuthorizationService implements UserDetailsService {
             throw new ExceptionBadRequest("Email já cadastrado");
         }
         String senha = new BCryptPasswordEncoder().encode(dto.senha());
-        Usuario usuario = new Usuario(dto.login(),senha);
+        Usuario usuario = new Usuario(dto.login().toLowerCase(Locale.ROOT),senha);
         repository.save(usuario);
     }
 }

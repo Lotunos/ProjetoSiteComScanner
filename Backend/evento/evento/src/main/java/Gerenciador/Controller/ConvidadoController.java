@@ -1,7 +1,8 @@
 package Gerenciador.Controller;
 
+import Gerenciador.DTO.ConvidadoOutputDTO;
 import Gerenciador.Model.Convidado;
-import Gerenciador.DTO.ConvidadoDTO;
+import Gerenciador.DTO.ConvidadoInputDTO;
 import Gerenciador.Service.ConvidadoService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -15,27 +16,28 @@ import java.util.List;
 public class ConvidadoController {
     private final ConvidadoService service;
     public ConvidadoController(ConvidadoService service) {
+
         this.service = service;
     }
     @PostMapping("/criar")
-    public ResponseEntity<Convidado> criar(@RequestBody @Valid ConvidadoDTO dto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(dto));
+    public ResponseEntity<Void> criar(@RequestBody @Valid ConvidadoInputDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(null);
     }
+    /*
     @PutMapping("/atualizar")
-    public ResponseEntity<Convidado> atualizar(@RequestBody @Valid ConvidadoDTO dto) {
+    public ResponseEntity<Convidado> atualizar(@RequestBody @Valid ConvidadoInputDTO dto) {
         return ResponseEntity.ok(service.atualizar(dto));
     }
+     */
     @DeleteMapping("/deletar'/{telefone}'")
-    public ResponseEntity<Void> deletar(@PathVariable int telefone) {
+    public ResponseEntity<Void> deletar(@PathVariable Long telefone) {
         service.deletar(telefone);
         return ResponseEntity.noContent().build();
     }
-    @GetMapping("/listar")
-    public ResponseEntity<List<Convidado>> listar() {
-        return ResponseEntity.ok(service.listarConvidadodos());
-    }
-    @GetMapping("/pegar'/{telefone}'")
-    public ResponseEntity<Convidado> buscar(@PathVariable int telefone) {
-        return ResponseEntity.ok(service.buscarConvidado(telefone));
+    @GetMapping("/listar/{eventoId}")
+    public ResponseEntity<List<ConvidadoOutputDTO>> buscar(@PathVariable Integer eventoId,
+                                                           @RequestParam(required=false) String nome,
+                                                           @RequestParam(required=false) Long telefone) {
+        return ResponseEntity.ok(service.buscarConvidado(eventoId,nome,telefone));
     }
 }
