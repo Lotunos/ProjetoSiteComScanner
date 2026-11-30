@@ -8,7 +8,7 @@
   <title>Cadastrar — Centerário</title>
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="cadastro.css">
-  <script src="cadastro.js" defer></script>
+  <script type="module" src="cadastro.js"></script>
 </head>
 <body class="login-page">
   <main class="login-layout">
@@ -62,20 +62,5 @@
       </div>
     </section>
   </main>
-  <script>
-    document.getElementById('formulario').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const email = document.getElementById('email').value;
-      const senha = document.getElementById('senha').value;
-      const confirmarSenha = document.getElementById('confirmar-senha').value;
-
-      if (senha !== confirmarSenha) {
-        alert('As senhas não coincidem. Por favor, tente novamente.');
-        return;
-      }
-
-      await cadastrar(email, senha);
-    });
-  </script>
 </body>
 </html>

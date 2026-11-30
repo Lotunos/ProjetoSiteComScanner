@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf6">
+  <meta name="description" content="Consulte e atualize seus eventos na Centerário.">
+  <title>Consultar eventos — Centerário</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../MenuAdmin/menu-admin.css">
+  <link rel="stylesheet" href="criar-evento.css">
+  <link rel="stylesheet" href="consultar-eventos.css">
+  <script type="module" src="../../auth.js"></script>
+  <script type="module" src="consultar-eventos.js"></script>
+</head>
+<body class="admin-page" data-url-login="../Login/login.html">
+  <header class="admin-header">
+    <div class="admin-header__inner">
+      <a class="admin-brand" href="../../index.html" aria-label="Centerário, página inicial">
+        <img src="../../img/logo/logo_centenario_hd_transparente.png" alt="">
+        <span>Centerário</span>
+      </a>
+      <span class="admin-header__label">Painel administrativo</span>
+      <a class="admin-header__exit" href="../Login/login.html" data-logout>Sair do painel</a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <a class="admin-back" href="../MenuAdmin/menu-admin.html" data-requer-auth><span aria-hidden="true">←</span> Voltar ao painel</a>
+
+    <div class="eventos-heading">
+      <div class="admin-intro">
+        <p class="eyebrow">Seus momentos especiais</p>
+        <h1>Consultar <span>eventos</span></h1>
+        <p>Acompanhe e atualize os eventos cadastrados.</p>
+      </div>
+      <a class="button button--primary eventos-heading__novo" href="criar-evento.html" data-requer-auth>Criar evento <span aria-hidden="true">→</span></a>
+    </div>
+
+    <section class="eventos-lista" aria-label="Lista de eventos" aria-live="polite">
+      <p class="eventos-estado" id="eventos-estado" role="status">Carregando eventos...</p>
+      <div class="eventos-grid" id="eventos-lista"></div>
+    </section>
+  </main>
+
+  <dialog class="evento-modal" id="modal-atualizar" aria-labelledby="modal-titulo">
+    <div class="evento-modal__cabecalho">
+      <div>
+        <p class="eyebrow">Editar informações</p>
+        <h2 id="modal-titulo">Atualizar evento</h2>
+      </div>
+      <button class="evento-modal__fechar" id="fechar-modal" type="button" aria-label="Fechar janela">×</button>
+    </div>
+
+    <form class="event-form" id="form-atualizar">
+      <div class="event-form__grid">
+        <div class="event-form__field event-form__field--full">
+          <label for="editar-nome">Nome do evento</label>
+          <input id="editar-nome" name="nome" type="text" maxlength="100" required>
+        </div>
+        <div class="event-form__field event-form__field--full">
+          <label for="editar-local">Local</label>
+          <input id="editar-local" name="local" type="text" maxlength="100" required>
+        </div>
+        <div class="event-form__field">
+          <label for="editar-data">Data</label>
+          <input id="editar-data" name="data" type="date" required>
+        </div>
+        <div class="event-form__field">
+          <label for="editar-hora">Hora</label>
+          <input id="editar-hora" name="hora" type="time" required>
+        </div>
+      </div>
+
+      <p class="event-form__status" id="atualizar-status" role="status" aria-live="polite"></p>
+
+      <div class="evento-modal__acoes">
+        <button class="button button--secondary" id="cancelar-atualizacao" type="button">Cancelar</button>
+        <button class="button button--primary" id="salvar-atualizacao" type="submit">Salvar alterações</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="admin-footer">
+    <p>© 2026 Centerário · Feito para celebrar os momentos que importam.</p>
+  </footer>
+</body>
+</html>

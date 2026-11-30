@@ -37,6 +37,12 @@ a {
   text-decoration: none;
 }
 
+.menu-bloqueado {
+  pointer-events: none;
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .container {
   width: min(var(--container), calc(100% - 48px));
   margin-inline: auto;

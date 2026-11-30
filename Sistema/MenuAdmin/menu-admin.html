@@ -8,8 +8,9 @@
   <title>Painel administrativo — Centerário</title>
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="menu-admin.css">
+  <script type="module" src="../../auth.js"></script>
 </head>
-<body class="admin-page">
+<body class="admin-page" data-url-login="../Login/login.html">
   <header class="admin-header">
     <div class="admin-header__inner">
       <a class="admin-brand" href="../../index.html" aria-label="Centerário, página inicial">
@@ -17,7 +18,7 @@
         <span>Centerário</span>
       </a>
       <span class="admin-header__label">Painel administrativo</span>
-      <a class="admin-header__exit" href="../Login/login.html">Sair do painel</a>
+      <a class="admin-header__exit" href="../Login/login.html" data-logout>Sair do painel</a>
     </div>
   </header>
 
@@ -35,7 +36,7 @@
           <h2>Scanner</h2>
           <p>Escaneie QR Codes para controlar a entrada dos convidados.</p>
         </div>
-        <a class="button button--primary admin-card__action" href="../Scanner/scanner.html">Acessar <span aria-hidden="true">→</span></a>
+        <a class="button button--primary admin-card__action" href="../Scanner/scanner.html" data-requer-auth>Acessar <span aria-hidden="true">→</span></a>
       </article>
 
       <article class="admin-card">
@@ -44,16 +45,22 @@
           <h2>Eventos</h2>
           <p>Crie e consulte os eventos que você está organizando.</p>
         </div>
-        <a class="button button--primary admin-card__action" href="https://lotunos.github.io/ProjetoSiteComScanner/Sistema/Evento/Evento.html">Acessar <span aria-hidden="true">→</span></a>
+        <div class="admin-card__actions">
+          <a class="button button--primary admin-card__action" href="../Evento/criar-evento.html" data-requer-auth>Criar evento <span aria-hidden="true">→</span></a>
+          <a class="button button--secondary admin-card__action" href="../Evento/consultar-eventos.html" data-requer-auth>Consultar eventos <span aria-hidden="true">→</span></a>
+        </div>
       </article>
 
       <article class="admin-card">
         <div class="admin-card__icon admin-card__icon--pink" aria-hidden="true">✉</div>
         <div class="admin-card__content">
-          <h2>Convites</h2>
-          <p>Gerencie seus convites e prepare novos envios para os convidados.</p>
+          <h2>Convidados</h2>
+          <p>Cadastre convidados e consulte a lista de cada evento.</p>
         </div>
-        <a class="button button--primary admin-card__action" href="../Convite/convite.html">Acessar <span aria-hidden="true">→</span></a>
+        <div class="admin-card__actions">
+          <a class="button button--primary admin-card__action" href="../Convidado/cadastrar-convidado.html" data-requer-auth>Cadastrar convidado <span aria-hidden="true">→</span></a>
+          <a class="button button--secondary admin-card__action" href="../Convidado/consultar-convidados.html" data-requer-auth>Consultar convidados <span aria-hidden="true">→</span></a>
+        </div>
       </article>
 
       <article class="admin-card">
@@ -62,7 +69,7 @@
           <h2>Financeiro</h2>
           <p>Acompanhe receitas, despesas e o saldo dos seus eventos.</p>
         </div>
-        <a class="button button--primary admin-card__action" href="../Financeiro/financeiro.html">Acessar <span aria-hidden="true">→</span></a>
+        <a class="button button--primary admin-card__action" href="../Financeiro/financeiro.html" data-requer-auth>Acessar <span aria-hidden="true">→</span></a>
       </article>
     </section>
   </main>

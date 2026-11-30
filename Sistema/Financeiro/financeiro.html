@@ -8,8 +8,9 @@
   <title>Financeiro — Centerário</title>
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="financeiro.css">
+  <script type="module" src="../../auth.js"></script>
 </head>
-<body class="admin-page">
+<body class="admin-page" data-url-login="../Login/login.html">
   <header class="admin-header">
     <div class="admin-header__inner">
       <a class="admin-brand" href="../../index.html" aria-label="Centerário, página inicial">
@@ -17,12 +18,12 @@
         <span>Centerário</span>
       </a>
       <span class="admin-header__label">Painel administrativo</span>
-      <a class="admin-header__exit" href="../Login/login.html">Sair do painel</a>
+      <a class="admin-header__exit" href="../Login/login.html" data-logout>Sair do painel</a>
     </div>
   </header>
 
   <main class="admin-main">
-    <a class="admin-back" href="../MenuAdmin/menu-admin.html"><span aria-hidden="true">←</span> Voltar ao painel</a>
+    <a class="admin-back" href="../MenuAdmin/menu-admin.html" data-requer-auth><span aria-hidden="true">←</span> Voltar ao painel</a>
 
     <div class="finance-heading">
       <div class="admin-intro">

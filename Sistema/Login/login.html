@@ -8,7 +8,7 @@
   <title>Entrar — Centerário</title>
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="login.css">
-  <script src="login.js" defer></script>
+  <script type="module" src="login.js"></script>
 </head>
 <body class="login-page">
   <main class="login-layout">
@@ -54,21 +54,12 @@
           </div>
 
           <button class="button button--primary login-submit" type="submit" aria-describedby="login-note">Entrar <span aria-hidden="true">→</span></button>
-          <p class="login-note" id="login-note">O acesso à conta será habilitado quando a autenticação for conectada.</p>
+          <p class="login-note" id="login-note">Entre com seu e-mail e senha para acessar sua conta.</p>
         </form>
 
         <p class="login-signup">Ainda não tem uma conta? <a href="../Cadastro/cadastro.html">Criar conta</a></p>
       </div>
     </section>
   </main>
-  <script>
-    document.getElementById('formLogin').addEventListener('submit', async (event)=>
-  {
-    event.preventDefault();
-    const email = document.getElementById('email').value;
-    const senha = document.getElementById('password').value;
-    await login(email, senha);
-  });
-  </script>
 </body>
 </html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf6">
+  <meta name="description" content="Cadastre um evento na Centerário.">
+  <title>Criar evento — Centerário</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../MenuAdmin/menu-admin.css">
+  <link rel="stylesheet" href="criar-evento.css">
+  <script type="module" src="../../auth.js"></script>
+  <script type="module" src="criar-evento.js"></script>
+</head>
+<body class="admin-page" data-url-login="../Login/login.html">
+  <header class="admin-header">
+    <div class="admin-header__inner">
+      <a class="admin-brand" href="../../index.html" aria-label="Centerário, página inicial">
+        <img src="../../img/logo/logo_centenario_hd_transparente.png" alt="">
+        <span>Centerário</span>
+      </a>
+      <span class="admin-header__label">Painel administrativo</span>
+      <a class="admin-header__exit" href="../Login/login.html" data-logout>Sair do painel</a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <a class="admin-back" href="../MenuAdmin/menu-admin.html" data-requer-auth><span aria-hidden="true">←</span> Voltar ao painel</a>
+
+    <div class="admin-intro">
+      <p class="eyebrow">Um novo momento especial</p>
+      <h1>Criar <span>evento</span></h1>
+      <p>Preencha os dados para começar a organizar sua celebração.</p>
+    </div>
+
+    <section class="event-form-card" aria-labelledby="event-form-title">
+      <h2 id="event-form-title">Informações do evento</h2>
+      <form class="event-form" id="form-evento">
+        <div class="event-form__grid">
+          <div class="event-form__field event-form__field--full">
+            <label for="nome">Nome do evento</label>
+            <input id="nome" name="nome" type="text" maxlength="100" autocomplete="off" placeholder="Ex.: Aniversário da Ana" required>
+          </div>
+
+          <div class="event-form__field event-form__field--full">
+            <label for="local">Local</label>
+            <input id="local" name="local" type="text" maxlength="100" autocomplete="street-address" placeholder="Endereço ou espaço do evento" required>
+          </div>
+
+          <div class="event-form__field">
+            <label for="data">Data</label>
+            <input id="data" name="data" type="date" required>
+          </div>
+
+          <div class="event-form__field">
+            <label for="hora">Hora</label>
+            <input id="hora" name="hora" type="time" required>
+          </div>
+        </div>
+
+        <p class="event-form__status" id="event-status" role="status" aria-live="polite"></p>
+
+        <div class="event-form__actions">
+          <button class="button button--primary" id="submit-event" type="submit">Criar evento <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="admin-footer">
+    <p>© 2026 Centerário · Feito para celebrar os momentos que importam.</p>
+  </footer>
+</body>
+</html>

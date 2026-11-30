@@ -8,16 +8,17 @@
   <title>Scanner QR Code — Centerário</title>
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="scanner.css">
+  <script type="module" src="../../auth.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
-  <script src="scanner.js" defer></script>
+  <script type="module" src="Scanner.js"></script>
 </head>
-<body class="scanner-page">
+<body class="scanner-page" data-url-login="../Login/login.html">
   <header class="scanner-header">
     <a class="scanner-brand" href="../../index.html" aria-label="Centerário, página inicial">
       <img src="../../img/logo/logo_centenario_hd_transparente.png" alt="">
       <span>Centerário</span>
     </a>
-    <a class="scanner-back" href="../MenuAdmin/menu-admin.html"><span aria-hidden="true">←</span> Voltar ao painel</a>
+    <a class="scanner-back" href="../MenuAdmin/menu-admin.html" data-requer-auth><span aria-hidden="true">←</span> Voltar ao painel</a>
   </header>
 
   <main class="scanner-main">

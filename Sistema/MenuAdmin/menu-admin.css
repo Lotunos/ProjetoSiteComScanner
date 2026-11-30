@@ -167,6 +167,17 @@
   font-size: 13px;
 }
 
+.admin-card__actions {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-card__actions .admin-card__action {
+  grid-column: auto;
+}
+
 .admin-footer {
   padding: 22px 24px;
   border-top: 1px solid #f1e8e1;

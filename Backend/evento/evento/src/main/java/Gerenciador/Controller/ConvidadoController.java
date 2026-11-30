@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/convidado")
@@ -21,15 +22,15 @@ public class ConvidadoController {
     }
     @PostMapping("/criar")
     public ResponseEntity<Void> criar(@RequestBody @Valid ConvidadoInputDTO dto) {
+        service.criar(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(null);
     }
-    /*
-    @PutMapping("/atualizar")
-    public ResponseEntity<Convidado> atualizar(@RequestBody @Valid ConvidadoInputDTO dto) {
-        return ResponseEntity.ok(service.atualizar(dto));
+
+    @PutMapping("/atualizar/{idConvidado}")
+    public ResponseEntity<Convidado> atualizar(@PathVariable UUID idConvidado, @RequestBody @Valid ConvidadoInputDTO dto) {
+        return ResponseEntity.ok(service.atualizar(idConvidado,dto));
     }
-     */
-    @DeleteMapping("/deletar'/{telefone}'")
+    @DeleteMapping("/deletar/{telefone}")
     public ResponseEntity<Void> deletar(@PathVariable Long telefone) {
         service.deletar(telefone);
         return ResponseEntity.noContent().build();

@@ -1,7 +1,16 @@
+import { apiFetch } from "../../api.js";
+import { salvarToken } from "../../auth.js";
+
 const loginForm = document.querySelector('.login-form');
-loginForm.addEventListener('submit', (event) => {
+
+loginForm.addEventListener('submit', async (event) => {
   event.preventDefault();
+  await login(
+    document.getElementById('email').value,
+    document.getElementById('password').value
+  );
 });
+
 async function login(loginInput, senhaInput){
     const login = loginInput.trim();
     const senha = senhaInput.trim();
@@ -14,22 +23,14 @@ async function login(loginInput, senhaInput){
         return;
     }
     try{
-        const resposta = await fetch('http://localhost:8080/auth/login',{
+        const resposta = await apiFetch('/auth/login',{
             method: 'POST',
-            headers:{
-                'Content-Type': 'application/json'
-            },
             body: JSON.stringify({login,senha})
         });
         if (!resposta.ok) {
+            if (resposta.status === 401 || resposta.status === 403) return;
             if (resposta.status === 400) {
                 throw new Error('Dados inválidos enviados ao servidor.');
-            }
-            if (resposta.status === 401) {
-                throw new Error('Login ou senha incorretos.');
-            }
-            if(resposta.status === 403){
-                throw new Error('Acesso negado');
             }
         throw new Error(`Erro inesperado: ${resposta.status}`);
         }
@@ -38,8 +39,8 @@ async function login(loginInput, senhaInput){
             throw new Error('Token não encontrado na resposta do servidor.');
         }
         if(dados.token){
-            localStorage.setItem('token', dados.token);
-            window.location.href = '../MenuAdmin/menu-admin.html';
+            salvarToken(dados.token);
+            window.location.replace('../MenuAdmin/menu-admin.html');
         }
 
     }

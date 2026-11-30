@@ -1,3 +1,8 @@
+import { tokenEstaValido } from "../../auth.js";
+
+if (!tokenEstaValido()) {
+  window.location.replace("../Login/login.html");
+} else {
 const startButton = document.getElementById("start-camera");
 const stopButton = document.getElementById("stop-camera");
 const status = document.getElementById("scanner-status");
@@ -82,3 +87,4 @@ stopButton.addEventListener("click", async () => {
 window.addEventListener("pagehide", () => {
   if (cameraActive) void scanner.stop();
 });
+}

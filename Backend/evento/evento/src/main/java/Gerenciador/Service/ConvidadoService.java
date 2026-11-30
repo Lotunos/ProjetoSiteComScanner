@@ -8,12 +8,12 @@ import Gerenciador.Model.Convidado;
 import Gerenciador.Model.Evento;
 import Gerenciador.Repository.ConvidadoRepository;
 import Gerenciador.Repository.EventoRepository;
-import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 
 @Service
 public class ConvidadoService {
@@ -28,15 +28,16 @@ public class ConvidadoService {
         Evento evento = eventoRepository.getReferenceById(dto.idEvento());
         repository.save(Mapeamento.convidadoModel(dto, evento));
     }
-    /*
+
     @Transactional
-    public Convidado atualizar(ConvidadoInputDTO dto) {
-        if(repository.findByTelefone(dto.telefone())==null){
+    public Convidado atualizar(UUID id, ConvidadoInputDTO dto) {
+        if(!repository.existsById(id)) {
             throw new ExceptionNotFound("Convidado não encontrado");
         }
-        return repository.save(Mapeamento.convidadoModel(dto));
+        Evento evento = eventoRepository.getReferenceById(dto.idEvento());
+        return repository.save(Mapeamento.convidadoModel(dto, evento));
     }
-     */
+
     @Transactional
     public void deletar(Long telefone) {
         if(repository.findByTelefone(telefone)==null){

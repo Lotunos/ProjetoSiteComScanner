@@ -1,3 +1,5 @@
+import { apiFetch } from "../../api.js";
+
 const cadastroForm = document.getElementById('formulario');
 const senhaInput = document.getElementById('senha');
 const confirmarSenhaInput = document.getElementById('confirmar-senha');
@@ -11,12 +13,16 @@ function validarConfirmacaoSenha() {
 senhaInput.addEventListener('input', validarConfirmacaoSenha);
 confirmarSenhaInput.addEventListener('input', validarConfirmacaoSenha);
 
-cadastroForm.addEventListener('submit', (event) => {
+cadastroForm.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   if (!validarConfirmacaoSenha()) {
     confirmarSenhaInput.reportValidity();
+    return;
   }
+
+  const email = document.getElementById('email').value;
+  await cadastrar(email, senhaInput.value);
 });
 async function cadastrar(loginInput, senhaInput) {
     const login = loginInput.trim();
@@ -31,18 +37,16 @@ async function cadastrar(loginInput, senhaInput) {
         return;
     }
     try{
-        const resposta = await fetch('http://localhost:8080/auth/cadastro', {
+        const resposta = await apiFetch('/auth/cadastro', {
             method: 'POST',
-            headers:{
-                'Content-Type': 'application/json'
-            },
             body: JSON.stringify({login,senha})
         });
         if (!resposta.ok) {
+            if (resposta.status === 401 || resposta.status === 403) return;
             const erro = await resposta.json();
             throw new Error(erro.message || 'Erro ao cadastrar usuário.');
         }
-        window.location.href = '../Login/login.html';
+        window.location.replace('../Login/login.html');
     }
     catch (error) {
         alert(error.message);

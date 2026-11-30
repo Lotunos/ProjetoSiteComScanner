@@ -1,3 +1,5 @@
+import { protegerMenus } from "./auth.js";
+
 async function CarregarComponente(idElemento, caminhoComponente) {
     try{
         const resposta = await fetch(caminhoComponente);
@@ -6,6 +8,7 @@ async function CarregarComponente(idElemento, caminhoComponente) {
         }
         const conteudo = await resposta.text();
         document.getElementById(idElemento).innerHTML = conteudo;
+        protegerMenus();
     }catch(erro){
         console.error(erro);
     }

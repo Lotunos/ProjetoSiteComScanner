@@ -3,24 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Convite — Centerário</title>
+  <meta name="theme-color" content="#fffaf6">
+  <meta name="description" content="Seu convite especial da Centerário.">
+  <title>Seu convite — Centerário</title>
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="convite.css">
-  <script src="convite.js" defer></script>
+  <script type="module" src="convite.js"></script>
 </head>
 <body class="convite-page">
-  <main class="convite-card">
-    <h1 id="evento">Carregando...</h1>
-    <p><strong>Convidado:</strong> <span id="convidado">--</span></p>
-    <p><strong>Mesa:</strong> <span id="mesa">--</span></p>
-    <p><strong>Qtd. Máxima:</strong> <span id="max">--</span></p>
-
-    <div id="qrcode"></div>
-
-    <div class="convite-acoes">
-      <button class="button button--primary" id="btn-download" type="button">Baixar QR Code</button>
-      <button class="button button--whatsapp" id="btn-whatsapp" type="button">Enviar WhatsApp</button>
+  <header class="convite-header">
+    <div class="convite-header__inner">
+      <a class="convite-brand" href="../../index.html" aria-label="Centerário">
+        <img src="../../img/logo/logo_centenario_hd_transparente.png" alt="">
+        <span>Centerário</span>
+      </a>
     </div>
+  </header>
+
+  <main class="convite-main">
+    <section class="convite-display" id="convite-content" hidden>
+      <article class="convite-card">
+        <header class="convite-card__header">
+          <span class="convite-card__badge">Convite especial</span>
+          <h1 class="convite-card__evento" id="evento">Seu evento</h1>
+          <p class="convite-card__subtitle" id="mensagem-convite">Você é nosso convidado especial!</p>
+        </header>
+
+        <div class="convite-card__body">
+          <div class="convite-info-grid">
+            <div class="convite-info-item">
+              <span class="info-label">Convidado</span>
+              <strong class="info-value" id="convidado">--</strong>
+            </div>
+            <div class="convite-info-item">
+              <span class="info-label">Data e hora</span>
+              <strong class="info-value" id="data-hora">--</strong>
+            </div>
+            <div class="convite-info-item">
+              <span class="info-label">Local</span>
+              <strong class="info-value" id="local">--</strong>
+            </div>
+            <div class="convite-info-item">
+              <span class="info-label">Mesa</span>
+              <strong class="info-value" id="mesa">--</strong>
+            </div>
+            <div class="convite-info-item">
+              <span class="info-label">Acessos</span>
+              <strong class="info-value" id="max">--</strong>
+            </div>
+          </div>
+
+          <div class="convite-qr-section">
+            <div class="qr-box" id="qrcode" aria-label="QR Code do convite"></div>
+            <p class="qr-caption">Apresente este QR Code na entrada do evento.</p>
+          </div>
+        </div>
+
+        <footer class="convite-card__footer">
+          <img class="convite-footer-logo" src="../../img/logo/logo_centenario_hd_transparente.png" alt="">
+          <span>Centerário · Feito para celebrar</span>
+        </footer>
+      </article>
+
+      <div class="convite-actions">
+        <button class="button button--download" id="btn-download" type="button">Baixar QR Code</button>
+      </div>
+    </section>
+
+    <p class="convite-error" id="convite-error" role="alert" hidden>Este link de convite está incompleto ou inválido.</p>
   </main>
+
+  <footer class="convite-page-footer">
+    <p>Esperamos você para celebrar este momento especial.</p>
+  </footer>
 </body>
 </html>
