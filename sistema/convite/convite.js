@@ -28,18 +28,7 @@ function exibirConvite() {
   document.getElementById("mesa").textContent = dados.mesa || "Livre";
   document.getElementById("max").textContent = `${dados.max || "1"} ${Number(dados.max || 1) === 1 ? "pessoa" : "pessoas"}`;
 
-  const conteudoQR = JSON.stringify({
-    ...(dados.idConvidado ? { idConvidado: dados.idConvidado } : {}),
-    Evento: dados.evento,
-    Nome: dados.convidado,
-    Mesa: dados.mesa,
-    Max: Number(dados.max) || 1,
-    Local: dados.local,
-    Data: dados.data,
-    Hora: dados.hora
-  }).replace(/[^\x00-\x7F]/g, (caractere) =>
-    `\\u${caractere.charCodeAt(0).toString(16).padStart(4, "0")}`
-  );
+  const conteudoQR = dados.idConvidado;
 
   try {
     if (typeof window.QRCode !== "function") {

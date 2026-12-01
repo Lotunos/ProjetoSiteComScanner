@@ -77,16 +77,15 @@ if (!tokenEstaValido()) {
     try {
       dadosQr = JSON.parse(texto);
     } catch {
-      mostrarResultado("Convite inválido", "O QR Code não contém dados de convite válidos.", null, true);
-      return;
+      dadosQr = null;
     }
 
-    if (!dadosQr || typeof dadosQr !== "object" || Array.isArray(dadosQr)) {
-      mostrarResultado("Convite inválido", "O QR Code não contém dados de convite válidos.", null, true);
-      return;
-    }
-
-    const idConvidado = dadosQr.idConvidado || dadosQr.idConviado;
+    const idConvidado =
+      dadosQr && typeof dadosQr === "object" && !Array.isArray(dadosQr)
+        ? dadosQr.idConvidado || dadosQr.idConviado
+        : typeof dadosQr === "string"
+          ? dadosQr
+          : texto.trim();
     if (typeof idConvidado !== "string" || !idConvidado.trim()) {
       mostrarResultado("Convite inválido", "O QR Code não contém o ID do convidado.", null, true);
       return;
