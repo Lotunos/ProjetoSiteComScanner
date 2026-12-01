@@ -24,6 +24,56 @@ function definirStatus(elemento, mensagem, tipo = "") {
   elemento.className = `guest-status${tipo ? ` guest-status--${tipo}` : ""}`;
 }
 
+function dataLocalISO(data) {
+  const ano = data.getFullYear();
+  const mes = String(data.getMonth() + 1).padStart(2, "0");
+  const dia = String(data.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
+}
+
+function normalizarDataEvento(data) {
+  if (typeof data !== "string") return null;
+
+  const dataISO = data.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const dataBR = data.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!dataISO && !dataBR) return null;
+
+  const ano = Number(dataISO ? dataISO[1] : dataBR[3]);
+  const mes = Number(dataISO ? dataISO[2] : dataBR[2]);
+  const dia = Number(dataISO ? dataISO[3] : dataBR[1]);
+  const dataValidada = new Date(0);
+  dataValidada.setFullYear(ano, mes - 1, dia);
+
+  if (
+    dataValidada.getFullYear() !== ano
+    || dataValidada.getMonth() !== mes - 1
+    || dataValidada.getDate() !== dia
+  ) {
+    return null;
+  }
+
+  return `${ano}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
+}
+
+function validarDataEventoParaCadastro() {
+  if (!eventoSelecionado) return false;
+
+  const dataEvento = normalizarDataEvento(eventoSelecionado.data);
+  const mensagem = !dataEvento
+    ? "Não foi possível verificar a data deste evento. O cadastro de convidados está bloqueado."
+    : dataEvento < dataLocalISO(new Date())
+      ? "Não é possível cadastrar convidados para um evento que já passou."
+      : "";
+
+  const bloqueado = Boolean(mensagem);
+  formConvidado.classList.toggle("guest-form-disabled", bloqueado);
+  formConvidado.querySelectorAll("input, button[type=\"submit\"]").forEach((campo) => {
+    campo.disabled = bloqueado;
+  });
+  definirStatus(statusConvidado, mensagem, bloqueado ? "erro" : "");
+  return !bloqueado;
+}
+
 function adicionarResumo(lista, rotulo, valor) {
   const item = document.createElement("div");
   item.className = "guest-confirmation__item";
@@ -35,9 +85,10 @@ function adicionarResumo(lista, rotulo, valor) {
   lista.append(item);
 }
 
-function criarUrlConvite(evento, convidado) {
+function criarUrlConvite(evento, convidado, idConvidado) {
   const url = new URL("../Convite/convite.html", window.location.href);
   const params = new URLSearchParams({
+    idConvidado,
     evento: evento.nome || "",
     local: evento.local || "",
     data: evento.data || "",
@@ -91,6 +142,10 @@ selectEvento.addEventListener("change", () => {
   definirStatus(statusConvidado, "");
 
   if (!eventoSelecionado) {
+    formConvidado.classList.remove("guest-form-disabled");
+    formConvidado.querySelectorAll("input, button[type=\"submit\"]").forEach((campo) => {
+      campo.disabled = false;
+    });
     resumoEvento.hidden = true;
     secaoFormulario.hidden = true;
     return;
@@ -99,12 +154,15 @@ selectEvento.addEventListener("change", () => {
   mostrarDadosEvento(eventoSelecionado, resumoEvento);
   resumoEvento.hidden = false;
   secaoFormulario.hidden = false;
+  validarDataEventoParaCadastro();
 });
 
 formConvidado.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!eventoSelecionado) {
-    definirStatus(statusConvidado, "Escolha um evento antes de cadastrar o convidado.", "erro");
+  if (!validarDataEventoParaCadastro()) {
+    if (!eventoSelecionado) {
+      definirStatus(statusConvidado, "Escolha um evento antes de cadastrar o convidado.", "erro");
+    }
     return;
   }
 
@@ -135,9 +193,11 @@ botaoNovoConvidado.addEventListener("click", () => {
 
 botaoConfirmar.addEventListener("click", async () => {
   if (!eventoSelecionado || !convidadoPendente) return;
+  if (!validarDataEventoParaCadastro()) {
+    definirStatus(statusConfirmacao, statusConvidado.textContent, "erro");
+    return;
+  }
 
-  const urlConvite = criarUrlConvite(eventoSelecionado, convidadoPendente);
-  const urlWhatsapp = criarUrlWhatsapp(eventoSelecionado, convidadoPendente, urlConvite);
   const abaWhatsapp = window.open("about:blank", "_blank");
   if (abaWhatsapp) abaWhatsapp.opener = null;
 
@@ -173,6 +233,33 @@ botaoConfirmar.addEventListener("click", async () => {
       definirStatus(statusConfirmacao, mensagem, "erro");
       return;
     }
+
+    let idConvidado;
+    try {
+      const convidadoCriado = await resposta.json();
+      idConvidado = convidadoCriado?.idConvidado ?? convidadoCriado?.idConviado;
+    } catch {
+      idConvidado = null;
+    }
+
+    if (typeof idConvidado !== "string" || !idConvidado.trim()) {
+      abaWhatsapp?.close();
+      formConvidado.reset();
+      document.getElementById("guest-quantity").value = "1";
+      convidadoPendente = null;
+      botaoEditar.hidden = true;
+      botaoConfirmar.hidden = true;
+      botaoNovoConvidado.hidden = false;
+      definirStatus(
+        statusConfirmacao,
+        "Convidado cadastrado, mas a API não retornou o ID. Não foi possível gerar o link do convite.",
+        "erro"
+      );
+      return;
+    }
+
+    const urlConvite = criarUrlConvite(eventoSelecionado, convidadoPendente, idConvidado);
+    const urlWhatsapp = criarUrlWhatsapp(eventoSelecionado, convidadoPendente, urlConvite);
 
     if (abaWhatsapp) {
       abaWhatsapp.location.href = urlWhatsapp;

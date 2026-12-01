@@ -4,7 +4,10 @@ package Gerenciador.DTO;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+import java.util.UUID;
+
 public record ConvidadoInputDTO(
+        UUID idConvidado,
         @NotBlank
         String nome,
         @NotBlank

@@ -153,11 +153,10 @@
   background: #fff;
 }
 
-.qr-box svg {
+.qr-box canvas,
+.qr-box img {
   display: block;
-  width: min(256px, 100%);
-  height: auto;
-  shape-rendering: crispEdges;
+  max-width: 100%;
 }
 
 .qr-caption {

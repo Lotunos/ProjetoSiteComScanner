@@ -52,6 +52,22 @@
       </p>
     </section>
 
+    <dialog class="scan-result-dialog" id="scan-result-dialog" aria-labelledby="scan-result-title">
+      <section class="scan-result">
+        <div class="scan-result__heading">
+          <span class="scan-result__icon" id="scan-result-icon" aria-hidden="true">✓</span>
+          <div>
+            <p class="eyebrow">Resultado da leitura</p>
+            <h2 id="scan-result-title">Convite validado</h2>
+          </div>
+        </div>
+        <p class="scan-result__notice" id="scan-result-message" role="status" hidden></p>
+        <dl class="guest-details" id="scan-result-fields" hidden></dl>
+        <div class="scan-result__actions">
+          <button class="button button--primary" id="scan-result-close" type="button">Fechar</button>
+        </div>
+      </section>
+    </dialog>
   </main>
 
   <footer class="scanner-footer">

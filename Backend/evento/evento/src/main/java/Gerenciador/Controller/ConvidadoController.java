@@ -21,9 +21,8 @@ public class ConvidadoController {
         this.service = service;
     }
     @PostMapping("/criar")
-    public ResponseEntity<Void> criar(@RequestBody @Valid ConvidadoInputDTO dto) {
-        service.criar(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<ConvidadoInputDTO> criar(@RequestBody @Valid ConvidadoInputDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(dto));
     }
 
     @PutMapping("/atualizar/{idConvidado}")
@@ -40,5 +39,9 @@ public class ConvidadoController {
                                                            @RequestParam(required=false) String nome,
                                                            @RequestParam(required=false) Long telefone) {
         return ResponseEntity.ok(service.buscarConvidado(eventoId,nome,telefone));
+    }
+    @PutMapping("/atualizarviascanner")
+    public ResponseEntity<ConvidadoOutputDTO> atualizarPeloScanner(@RequestBody @Valid ConvidadoInputDTO dto) {
+        return ResponseEntity.ok(service.atualizarPeloScanner(dto));
     }
 }

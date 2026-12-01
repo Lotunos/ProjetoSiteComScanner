@@ -12,14 +12,28 @@ export async function carregarEventosNoSelect(select, status) {
       throw new Error(`Não foi possível carregar os eventos (erro ${resposta.status}).`);
     }
 
-    const eventos = await resposta.json();
-    if (!Array.isArray(eventos)) {
+    const dados = await resposta.json();
+    const eventos = Array.isArray(dados)
+      ? dados
+      : Array.isArray(dados?.eventos)
+        ? dados.eventos
+        : Array.isArray(dados?.content)
+          ? dados.content
+          : null;
+    if (!eventos) {
       throw new Error("O servidor retornou uma lista de eventos inválida.");
     }
 
     select.replaceChildren(new Option("Escolha um evento", ""));
-    eventos.forEach((evento) => {
-      if (evento.idEvento === undefined || evento.idEvento === null) return;
+    const eventosNormalizados = eventos.map((evento) => ({
+      idEvento: evento.idEvento ?? evento.id ?? null,
+      nome: evento.nome ?? "",
+      local: evento.local ?? "",
+      data: evento.data ?? "",
+      hora: evento.hora ?? ""
+    })).filter((evento) => evento.idEvento !== null);
+
+    eventosNormalizados.forEach((evento) => {
       const option = new Option(evento.nome || "Evento sem nome", String(evento.idEvento));
       select.add(option);
     });
@@ -28,7 +42,7 @@ export async function carregarEventosNoSelect(select, status) {
     status.textContent = select.disabled
       ? "Nenhum evento disponível. Cadastre um evento antes de continuar."
       : "Selecione o evento para continuar.";
-    return eventos;
+    return eventosNormalizados;
   } catch (error) {
     status.textContent = error.message || "Não foi possível conectar ao servidor para carregar os eventos.";
     status.className = "eventos-select__status eventos-select__status--erro";

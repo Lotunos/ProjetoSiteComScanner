@@ -264,6 +264,37 @@
   margin-top: 19px;
 }
 
+.scan-result-dialog {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  background: transparent;
+}
+
+.scan-result-dialog::backdrop {
+  background: rgb(41 35 31 / 62%);
+  backdrop-filter: blur(2px);
+}
+
+.scan-result-dialog .scan-result {
+  max-height: calc(100vh - 32px);
+  margin: 0;
+  overflow: auto;
+}
+
+.scan-result__icon--error {
+  background: #fff1ef;
+  color: #b3322d;
+}
+
+.scan-result__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
 .scan-result__heading {
   display: flex;
   align-items: center;

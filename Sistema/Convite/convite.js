@@ -1,7 +1,6 @@
-import { criarQRCodeSVG } from "./gerarQrCode.js";
-
 const parametros = new URLSearchParams(window.location.search);
 const dados = {
+  idConvidado: parametros.get("idConvidado") || "",
   evento: parametros.get("evento") || "",
   local: parametros.get("local") || "",
   data: parametros.get("data") || "",
@@ -30,6 +29,7 @@ function exibirConvite() {
   document.getElementById("max").textContent = `${dados.max || "1"} ${Number(dados.max || 1) === 1 ? "pessoa" : "pessoas"}`;
 
   const conteudoQR = JSON.stringify({
+    ...(dados.idConvidado ? { idConvidado: dados.idConvidado } : {}),
     Evento: dados.evento,
     Nome: dados.convidado,
     Mesa: dados.mesa,
@@ -37,10 +37,24 @@ function exibirConvite() {
     Local: dados.local,
     Data: dados.data,
     Hora: dados.hora
-  });
+  }).replace(/[^\x00-\x7F]/g, (caractere) =>
+    `\\u${caractere.charCodeAt(0).toString(16).padStart(4, "0")}`
+  );
 
   try {
-    qrcode.replaceChildren(criarQRCodeSVG(conteudoQR));
+    if (typeof window.QRCode !== "function") {
+      throw new Error("Não foi possível carregar o gerador de QR Code.");
+    }
+
+    qrcode.replaceChildren();
+    new window.QRCode(qrcode, {
+      text: conteudoQR,
+      width: 200,
+      height: 200,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: window.QRCode.CorrectLevel.H
+    });
   } catch (error) {
     erroConvite.textContent = error.message || "Não foi possível gerar o QR Code deste convite.";
     erroConvite.hidden = false;
@@ -51,18 +65,13 @@ function exibirConvite() {
 }
 
 document.getElementById("btn-download").addEventListener("click", () => {
-  const svg = qrcode.querySelector("svg");
-  if (!svg) return;
+  const canvas = qrcode.querySelector("canvas");
+  if (!canvas) return;
 
-  const arquivo = new Blob([new XMLSerializer().serializeToString(svg)], {
-    type: "image/svg+xml;charset=utf-8"
-  });
-  const urlArquivo = URL.createObjectURL(arquivo);
   const link = document.createElement("a");
-  link.href = urlArquivo;
-  link.download = `convite-${dados.convidado.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.svg`;
+  link.href = canvas.toDataURL("image/png");
+  link.download = `convite-${dados.convidado.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
   link.click();
-  window.setTimeout(() => URL.revokeObjectURL(urlArquivo), 1000);
 });
 
 exibirConvite();

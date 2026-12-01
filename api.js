@@ -1,9 +1,9 @@
 import { lerToken, removerToken, tokenEstaValido, urlTelaLogin } from "./auth.js";
 
-const API_BASE_URL = "http://localhost:8080";
+const API_BASE_URL = "http://52.14.161.126:8080/";
 const API_ORIGIN = new URL(API_BASE_URL).origin;
 
-export async function apiFetch(endpoint, opcoes = {}) {
+export async function apiFetch(endpoint, opcoes = {}, { redirectOnForbidden = true } = {}) {
   const url = new URL(endpoint, API_BASE_URL);
   const headers = new Headers(opcoes.headers || {});
 
@@ -16,7 +16,7 @@ export async function apiFetch(endpoint, opcoes = {}) {
   }
 
   const resposta = await fetch(url, { ...opcoes, headers });
-  if (resposta.status === 401 || resposta.status === 403) {
+  if (resposta.status === 401 || (resposta.status === 403 && redirectOnForbidden)) {
     removerToken();
     window.location.replace(urlTelaLogin());
   }

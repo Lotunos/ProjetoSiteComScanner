@@ -25,6 +25,8 @@ public class Convidado {
     private Short mesa;
     @Column(length = 2)
     private Short quantidade;
+    @Column(length = 2)
+    private Short maximo = 0;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_evento", nullable = false)
     private Evento evento;

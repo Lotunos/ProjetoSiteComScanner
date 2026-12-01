@@ -1,5 +1,6 @@
 package Gerenciador.Controller;
 
+import Gerenciador.DTO.EventoOutputDTO;
 import Gerenciador.Model.Evento;
 import Gerenciador.DTO.EventoInputDTO;
 import Gerenciador.Service.EventoService;
@@ -31,7 +32,7 @@ public class EventoController {
         return ResponseEntity.noContent().build();
     }
     @GetMapping("/listar")
-    public ResponseEntity<List<Evento>> listar() {
+    public ResponseEntity<List<EventoOutputDTO>> listar() {
         return ResponseEntity.ok(service.listarEventos());
     }
     @GetMapping("/pegar/{id}")

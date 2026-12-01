@@ -105,6 +105,10 @@
   margin-top: 22px;
 }
 
+.guest-section--form .event-form__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .guest-form-disabled {
   opacity: 0.5;
 }
@@ -112,6 +116,23 @@
 .guest-help {
   margin-top: -3px;
   font-size: 11px;
+}
+
+.guest-section--form .event-form__field input {
+  align-self: end;
+}
+
+.guest-section--form .event-form__field:not(.event-form__field--full) {
+  grid-template-rows: auto 48px auto;
+  align-content: start;
+}
+
+.guest-section--form .guest-help {
+  margin-top: 1px;
+}
+
+.guest-section--form .guest-status:empty {
+  display: none;
 }
 
 .guest-actions {
@@ -307,6 +328,10 @@
   .evento-resumo {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .guest-section--form .event-form__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 600px) {
@@ -314,6 +339,10 @@
   .guest-confirmation__details,
   .guest-card__details,
   .guest-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guest-section--form .event-form__grid {
     grid-template-columns: 1fr;
   }
 

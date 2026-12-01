@@ -72,8 +72,15 @@ async function carregarEventos() {
       return;
     }
 
-    const eventos = await resposta.json();
-    if (!Array.isArray(eventos)) {
+    const dados = await resposta.json();
+    const eventos = Array.isArray(dados)
+      ? dados
+      : Array.isArray(dados?.eventos)
+        ? dados.eventos
+        : Array.isArray(dados?.content)
+          ? dados.content
+          : null;
+    if (!eventos) {
       throw new Error("A resposta do servidor não contém uma lista de eventos.");
     }
 
