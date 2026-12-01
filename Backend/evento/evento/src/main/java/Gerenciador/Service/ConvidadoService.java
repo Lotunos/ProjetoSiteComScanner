@@ -56,13 +56,13 @@ public class ConvidadoService {
                 .map(Mapeamento::convidadoDTO)
                 .toList();
     }
-    @jakarta.transaction.Transactional
+    @Transactional
     public ConvidadoOutputDTO atualizarPeloScanner(ConvidadoInputDTO dto) {
 
         Convidado convidado = repository.findById(dto.idConvidado()).orElseThrow(()->
                 new ExceptionNotFound("Convidado não encontrado"));
-        convidado.setQuantidade((short) (convidado.getQuantidade()+1));
-        if(convidado.getQuantidade()>convidado.getMaximo()){
+        convidado.setQuantidade((short) (convidado.getMaximo()+1));
+        if(convidado.getQuantidade()<convidado.getMaximo()){
           throw  new ExceptionForbidden("Quantidade máxima");
         }
         repository.save(convidado);
