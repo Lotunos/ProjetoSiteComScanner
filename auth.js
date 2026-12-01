@@ -93,7 +93,7 @@ export function urlTelaLogin() {
   const segmentos = window.location.pathname.split("/");
   const indiceSistema = segmentos.findIndex((segmento) => segmento.toLowerCase() === "sistema");
   const base = indiceSistema >= 0 ? segmentos.slice(0, indiceSistema) : segmentos.slice(0, -1);
-  return `${base.join("/")}/Sistema/Login/login.html`;
+  return `${base.join("/")}/sistema/login/login.html`;
 }
 
 function inicializarProtecao() {

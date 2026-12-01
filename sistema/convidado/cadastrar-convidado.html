@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf6">
+  <meta name="description" content="Cadastre convidados para seus eventos na Centerário.">
+  <title>Cadastrar convidado — Centerário</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../menuadmin/menu-admin.css">
+  <link rel="stylesheet" href="../evento/criar-evento.css">
+  <link rel="stylesheet" href="convidados.css">
+  <script type="module" src="../../auth.js"></script>
+  <script type="module" src="cadastrar-convidado.js"></script>
+</head>
+<body class="admin-page" data-url-login="../login/login.html">
+  <header class="admin-header">
+    <div class="admin-header__inner">
+      <a class="admin-brand" href="../../index.html" aria-label="Centerário, página inicial">
+        <img src="../../img/logo/logo_centenario_hd_transparente.png" alt="">
+        <span>Centerário</span>
+      </a>
+      <span class="admin-header__label">Painel administrativo</span>
+      <a class="admin-header__exit" href="../login/login.html" data-logout>Sair do painel</a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <a class="admin-back" href="../menuadmin/menu-admin.html" data-requer-auth><span aria-hidden="true">←</span> Voltar ao painel</a>
+
+    <div class="admin-intro">
+      <p class="eyebrow">Convide para celebrar</p>
+      <h1>Cadastrar <span>convidado</span></h1>
+      <p>Escolha primeiro o evento para liberar o cadastro.</p>
+    </div>
+
+    <section class="guest-section" aria-labelledby="guest-event-title">
+      <h2 id="guest-event-title">1. Escolha o evento</h2>
+      <label class="guest-label" for="evento-select">Evento</label>
+      <select class="guest-select" id="evento-select" disabled>
+        <option value="">Carregando eventos...</option>
+      </select>
+      <p class="eventos-select__status" id="evento-status" role="status" aria-live="polite">Carregando eventos...</p>
+      <div class="evento-resumo" id="evento-resumo" hidden></div>
+    </section>
+
+    <section class="guest-section guest-section--form" id="guest-form-section" aria-labelledby="guest-form-title" hidden>
+      <h2 id="guest-form-title">2. Dados do convidado</h2>
+      <form class="event-form" id="form-convidado">
+        <div class="event-form__grid">
+          <div class="event-form__field event-form__field--full">
+            <label for="guest-name">Nome completo</label>
+            <input id="guest-name" name="nome" type="text" maxlength="100" autocomplete="name" required>
+          </div>
+          <div class="event-form__field">
+            <label for="guest-phone">Telefone com DDD</label>
+            <input id="guest-phone" name="telefone" type="tel" inputmode="numeric" pattern="[0-9]{11}" minlength="11" maxlength="11" placeholder="11987654321" aria-describedby="phone-help" required>
+            <span class="guest-help" id="phone-help">Digite 11 números, incluindo o DDD, sem espaços.</span>
+          </div>
+          <div class="event-form__field">
+            <label for="guest-table">Mesa</label>
+            <input id="guest-table" name="mesa" type="number" min="0" max="32767" step="1" required>
+          </div>
+          <div class="event-form__field">
+            <label for="guest-quantity">Número de convidados</label>
+            <input id="guest-quantity" name="quantidade" type="number" min="1" max="32767" step="1" value="1" required>
+          </div>
+        </div>
+        <p class="guest-status" id="guest-status" role="status" aria-live="polite"></p>
+        <div class="guest-actions">
+          <button class="button button--primary" type="submit">Revisar convite <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </section>
+
+    <section class="guest-confirmation" id="guest-confirmation" aria-labelledby="confirmation-title" hidden>
+      <p class="eyebrow">Confira antes de enviar</p>
+      <h2 id="confirmation-title">Confirmação do convidado</h2>
+      <dl class="guest-confirmation__details" id="confirmation-details"></dl>
+      <p class="guest-status" id="confirmation-status" role="status" aria-live="polite"></p>
+      <div class="guest-actions">
+        <button class="button button--secondary" id="edit-guest" type="button">Voltar e editar</button>
+        <button class="button button--primary" id="confirm-guest" type="button">Confirmar e enviar WhatsApp <span aria-hidden="true">→</span></button>
+        <button class="button button--primary" id="new-guest" type="button" hidden>Cadastrar outro convidado</button>
+      </div>
+      <a class="guest-whatsapp-link" id="whatsapp-fallback" target="_blank" rel="noopener noreferrer" hidden>Continuar para o WhatsApp</a>
+    </section>
+  </main>
+
+  <footer class="admin-footer">
+    <p>© 2026 Centerário · Feito para celebrar os momentos que importam.</p>
+  </footer>
+</body>
+</html>
