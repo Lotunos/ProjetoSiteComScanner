@@ -2,6 +2,7 @@ import { apiFetch } from "../../api.js";
 import { salvarToken } from "../../auth.js";
 
 const loginForm = document.querySelector('.login-form');
+const loginNote = document.getElementById('login-note');
 
 loginForm.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -22,13 +23,22 @@ async function login(loginInput, senhaInput){
         alert('A senha deve ter entre 8 e 12 caracteres.');
         return;
     }
+    loginNote.classList.remove('login-note--error');
+    loginNote.textContent = 'Verificando seus dados...';
     try{
         const resposta = await apiFetch('/auth/login',{
             method: 'POST',
             body: JSON.stringify({login,senha})
-        });
+        }, { redirectOnForbidden: false, redirectOnUnauthorized: false });
         if (!resposta.ok) {
-            if (resposta.status === 401 || resposta.status === 403) return;
+            if (resposta.status === 401) {
+                mostrarErroLogin('E-mail ou senha inválidos.');
+                return;
+            }
+            if (resposta.status === 403) {
+                mostrarErroLogin('Esta conta está desativada. Entre em contato com o suporte.');
+                return;
+            }
             if (resposta.status === 400) {
                 throw new Error('Dados inválidos enviados ao servidor.');
             }
@@ -45,6 +55,11 @@ async function login(loginInput, senhaInput){
 
     }
     catch (error) {
-        alert(error.message);
+        mostrarErroLogin(error instanceof Error ? error.message : 'Não foi possível concluir o login.');
     }
+}
+
+function mostrarErroLogin(mensagem) {
+    loginNote.textContent = mensagem;
+    loginNote.classList.add('login-note--error');
 }

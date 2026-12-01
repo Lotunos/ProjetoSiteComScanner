@@ -274,6 +274,11 @@
   text-align: center;
 }
 
+.login-note--error {
+  color: #b42318;
+  font-weight: 600;
+}
+
 .login-signup {
   margin: 27px 0 0;
   color: var(--color-muted);

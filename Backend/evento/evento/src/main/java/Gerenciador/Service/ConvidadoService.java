@@ -61,10 +61,10 @@ public class ConvidadoService {
 
         Convidado convidado = repository.findById(dto.idConvidado()).orElseThrow(()->
                 new ExceptionNotFound("Convidado não encontrado"));
-        if(convidado.getQuantidade()>=convidado.getMaximo()){
+        convidado.setQuantidade((short) (convidado.getQuantidade()+1));
+        if(convidado.getQuantidade()>convidado.getMaximo()){
           throw  new ExceptionForbidden("Quantidade máxima");
         }
-        convidado.setQuantidade((short) (convidado.getQuantidade()+1));
         repository.save(convidado);
         return Mapeamento.convidadoDTO(convidado);
     }
